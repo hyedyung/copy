@@ -1,0 +1,59 @@
+<!DOCTYPE HTML>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>미술 차시창 - 확대 보기(zoom)</title>
+    <link rel="stylesheet" type="text/css" href="../../../common/fonts/fonts.css" />
+    <link rel="stylesheet" type="text/css" href="../../../common/css/reset.css" />
+    <link rel="stylesheet" type="text/css" href="../../../common/css/animate.css" />
+    <link rel="stylesheet" type="text/css" href="../../../common/css/common.css" />
+    <link rel="stylesheet" type="text/css" href="inc/css/zoom.css" />
+</head>
+
+<body>
+    <div id="container"></div>
+    <div id="wrap" class="art">
+        <div class="contentsWrap">
+            <div class="contents clickPage clickPage1">
+                <!-- 메인 콘텐츠 영역: 6개의 빈 .page div -->
+                <div class="pageWrap list">
+                    <div class="page page1"></div>
+                    <div class="page page2"></div>
+                    <div class="page page3"></div>
+                    <div class="page page4"></div>
+                    <div class="page page5"></div>
+                    <div class="page page6"></div>
+                </div>
+                
+                <!-- 팝업 열기 버튼 -->
+                <div class="btnPopup" data-idx="0"></div>
+
+                <!-- 팝업 영역: 6개의 빈 .page div -->
+                <div class="popup" data-idx="0">
+                    <div class="pageWrap">
+                        <div class="page page1"></div>
+                        <div class="page page2"></div>
+                        <div class="page page3"></div>
+                        <div class="page page4"></div>
+                        <div class="page page5"></div>
+                        <div class="page page6"></div>
+                    </div>
+                    <!-- 팝업 닫기 버튼 -->
+                    <div class="close"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../../common/js/popscale.js"></script>
+    <script src="../../../common/js/jquery-3.6.0.min.js"></script>
+    <script src="../../../common/js/jquery.cookie.js"></script>
+    <script src="../../../common/js/videoContents.js"></script>
+    <script src="../../../common/js/common.js"></script>
+    <script src="inc/js/zoom.js"></script>
+</body>
+
+</html>

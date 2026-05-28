@@ -1,0 +1,60 @@
+[컨텍스트: 프로젝트 엔진 분석 (common.js)]
+
+  이 프로젝트는 common.js를 기반으로 작동하며 다음과 같은 핵심 규칙이 있습니다.
+
+   1. zoomContents의 동적 생성 규칙 (매우 중요): HTML에 <div class="zoomImg"> 등을 미리 적어두면 안 됩니다. 빈 <div class="page">만 만들어두면 zoomContents.init()이 실행될 때 내부에 확대용 HTML 요소들을 자동으로
+
+      주입합니다.
+
+   2. 배경 복사 우회 규칙 (CSS): zoomContents는 부모 .page의 background 속성을 복사하여 확대되는 이미지로 사용하려 합니다. 이를 방지하기 위해 팝업의 프레임 이미지(zoom1 등)는 반드시 background-image 속성으로 넣고, 실제
+
+      확대될 이미지(map1 등)는 .zoomImg에 background 단축 속성으로 직접 지정하여 강제 적용해야 합니다.
+
+   3. 팝업 이벤트 규칙 (JS): common.js에 이미 팝업을 열고 닫는 기본 클릭 이벤트가 바인딩되어 있습니다. 따라서 개별 JS 파일에서 .btnPopup에 이벤트를 추가할 때 절대 .off('click')을 사용해서는 안 됩니다.
+
+   4. 이벤트 바인딩 최적화 (JS): .btnPopup 클릭 이벤트는 반드시 contentScript 초기화 시점에 한 번만 바인딩해야 합니다. pageConEvent 내부에 작성할 경우 페이지 이동 시마다 이벤트가 중복 등록되어 자원이 낭비되고 로직 충돌(팝업 미출력 등)의 원인이 됩니다.
+
+
+  [요구 사항: new_project 양식에 맞는 인터랙티브 콘텐츠 구현]
+
+  위 규칙들을 엄격히 준수하여 다음 조건에 맞는 코드를 작성해줘. (경로는 모두 inc/image/ 단수형 사용)
+
+
+
+  1. HTML 구조 (art51_0155_07.html):
+
+   - 메인 콘텐츠(.pageWrap.list)와 팝업(.popup) 영역을 만들고, 각각 그 안에 6개의 빈 .page div를 생성해. (내부에 다른 태그 넣지 말 것)
+
+   - .btnPopup 버튼과 .popup 안에 .close 버튼을 포함해줘.
+
+
+
+  2. CSS 스타일 (inc/css/07.css):
+
+   - 팝업 레이아웃: .popup은 width: 100%; height: 100%; position: absolute; z-index: 100; display: none;으로 설정해.
+
+   - 프레임 배경: .popup .page에 background-size: 100% 100%;를 주고, 1페이지는 zoom1.png, 3페이지는 zoom3.png를 background-image 속성으로 지정해.
+
+   - 지도 배경: .pageWrap .page1 .zoomWrap .zoombox .zoomImg와 같이 아주 구체적인 셀렉터를 사용하여 각 페이지 번호에 맞게 map1.png ~ map5.png를 background 속성으로 지정해.
+
+   - 예외 처리: 6페이지는 .zoomWrap을 display: none !important; 처리하고, 비디오가 들어갈 .videoFrame의 위치(top: 69px, 가운데 정렬)를 잡아줘.
+
+
+
+  3. JavaScript 로직 (inc/js/07.js):
+
+   - imgPreLoad를 사용해 map1.png ~ map5.png를 미리 로드해.
+
+   - contentScript 함수 내에서 메인 페이지(pagecon1)의 pageingContents를 초기화해.
+
+   - pageConEvent_1 함수에서 .btnPopup 클릭 이벤트를 작성하되 절대 .off()를 쓰지 말고 .on('click', ...)만 사용해.
+
+   - 버튼 클릭 시 팝업의 pageingContents(pagecon2)를 초기화하고 현재 메인 페이지 번호로 이동시킨 후, 해당 페이지의 zoomContents를 초기화(init())하는 로직을 작성해.
+
+   - 팝업 내비게이션(이전/다음)을 누를 때마다 배경의 메인 페이지도 이동시키고, zoomContents를 새 페이지에 맞게 다시 초기화해.
+
+
+
+  4. 최종 결과물:
+
+   - 위의 모든 제약사항이 완벽하게 반영된 HTML, CSS, JS 코드를 제시해줘.

@@ -1,0 +1,71 @@
+/* ---------------------------------------
+ * 메인 페이지 배경
+ * --------------------------------------- */
+.clickPage1 .page1 { background: url('../images/07/bg1.png') center bottom no-repeat; }
+.clickPage1 .page2 { background: url('../images/07/bg2.png') center bottom no-repeat; }
+.clickPage1 .page3 { background: url('../images/07/bg3.png') center bottom no-repeat; }
+.clickPage1 .page4 { background: url('../images/07/bg4.png') center bottom no-repeat; }
+.clickPage1 .page5 { background: url('../images/07/bg5.png') center bottom no-repeat; }
+.clickPage1 .page6 { background: url('../images/07/bg6.png') center bottom no-repeat; }
+
+/* ---------------------------------------
+ * 팝업 레이아웃 및 프레임 배경 (가이드 준수)
+ * --------------------------------------- */
+.popup {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: none;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.popup .page {
+    background-size: 100% 100%;
+}
+
+/* 프레임 배경: background-image 속성 사용 (가이드 준수: 1페이지 zoom1, 3페이지 zoom3) */
+.popup .page { background-image: url(../images/07/zoom2.png); }
+.popup .page1 { background-image: url(../images/07/zoom1.png); }
+.popup .page6 { background-image: url(../images/07/zoom3.png); }
+
+/* ---------------------------------------
+ * 지도 배경 (zoomContents 우회 설정 - 가이드 준수)
+ * --------------------------------------- */
+/* 구체적인 셀렉터와 background 단축 속성 + !important 강제 적용 */
+.pageWrap .page1 .zoomWrap .zoombox .zoomImg { background: url('../images/07/map1.png') center no-repeat !important; }
+.pageWrap .page2 .zoomWrap .zoombox .zoomImg { background: url('../images/07/map2.png') center no-repeat !important; }
+.pageWrap .page3 .zoomWrap .zoombox .zoomImg { background: url('../images/07/map3.png') center no-repeat !important; }
+.pageWrap .page4 .zoomWrap .zoombox .zoomImg { background: url('../images/07/map4.png') center no-repeat !important; }
+.pageWrap .page5 .zoomWrap .zoombox .zoomImg { background: url('../images/07/map5.png') center no-repeat !important; }
+
+/* ---------------------------------------
+ * 예외 처리 (6페이지 - 가이드 준수)
+ * --------------------------------------- */
+.page6 .zoomWrap {
+    display: none !important;
+}
+
+.page6 .videoFrame {
+    width: 1424px;
+    height: 867px;
+    position: absolute;
+    top: 69px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+/* 팝업 버튼 */
+.btnPopup {
+    width: 75px;
+    height: 75px;
+    position: absolute;
+    top: 654px;
+    left: 1285px;
+    cursor: pointer;
+    z-index: 10;
+    background: url('../../../common/images/clickitem/write_btnPopup.png') center no-repeat;
+}
